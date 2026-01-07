@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GDPR-friendly Contact</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <h1>Contact (Email only)</h1>
+    <p class="lead">A simple, privacy-first contact page — no tracking, no third-party sharing. <button
+        id="reset-cookies" type="button" class="reset-link">Reset cookies</button></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Us</h2>
+
+      <!-- Form collects only email. Consent checkbox is required and not pre-checked. -->
+      <form id="contact-form" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" placeholder="you@example.com" required>
+
+        <div class="consent-row">
+          <input id="consent" name="consent" type="checkbox" value="agree" aria-describedby="consent-desc" required>
+          <label for="consent">I consent to this site storing my email so you can reply.</label>
+        </div>
+        <div id="consent-desc" class="visually-hidden">Required for us to process your message.</div>
+
+        <p class="form-note">We will not share your email with third parties. See the <a href="#privacy-policy">privacy
+            policy</a>.</p>
+
+        <button id="submit-btn" type="submit">Send</button>
+        <div id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <hr>
+
+    <section id="privacy-policy" aria-labelledby="policy-heading">
+      <h2 id="policy-heading">Privacy Policy (Plain English)</h2>
+      <p><strong>What we collect:</strong> Only your email address if you submit the form.</p>
+      <p><strong>Why we collect it:</strong> So we can reply to your message. We do not use the email for marketing by
+        default.</p>
+      <p><strong>How long we keep it:</strong> We keep emails for up to 6 months by default, unless you ask us to delete
+        them sooner.</p>
+      <p><strong>Sharing:</strong> We do not share your email with third parties or sell your data.</p>
+      <p><strong>Your rights (UK GDPR):</strong> You can request access, correction, or deletion of your data by
+        emailing privacy@example.com. You can also withdraw consent at any time; withdrawing consent stops future
+        processing but does not automatically erase historical records unless you request deletion.</p>
+      <p><strong>Cookies:</strong> The site uses an essential cookie to remember your cookie banner choice.
+        Non-essential cookies will only be used if you explicitly accept them in the banner.</p>
+    </section>
+
+  </main>
+
+  <!-- Cookie consent banner. No consent is pre-checked. Banner stores choice in a cookie. -->
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+    <p>We use essential cookies to make this site work. You can accept or reject non-essential cookies.</p>
+    <div class="cookie-actions">
+      <button type="button" id="accept-cookies">Accept non-essential</button>
+      <button type="button" id="reject-cookies">Reject non-essential</button>
+      <a href="#privacy-policy" class="cookie-link">Privacy policy</a>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
